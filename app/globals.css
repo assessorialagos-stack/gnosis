@@ -1,0 +1,144 @@
+/* Estilo geral: cores, tipografia, formulário e seções (antigo estilo.css) */
+:root{--azul:#005095;--azul-fundo:#003f78;--vermelho:#e30613;--vermelho-esc:#bd0410;--tinta:#13293d;--nevoa:#eaf1f7;--linha:#8fa6ba;--branco:#fff;
+--livro:var(--font-livro),"EB Garamond",Garamond,Georgia,serif;--marca:var(--font-marca),"Urbanist","Segoe UI",system-ui,sans-serif;--lado:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.1875rem/1.6 var(--livro);color:var(--tinta);background:var(--branco);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.largura{max-width:1180px;margin-inline:auto;padding-inline:var(--lado)}
+h1,h2{font-family:var(--livro);font-weight:500;text-wrap:balance;letter-spacing:-.012em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02}
+h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.1}
+p{text-wrap:pretty}
+.previa{background:var(--tinta);color:#fff;font:500 .875rem/1.4 var(--marca);text-align:center;padding:9px var(--lado)}
+.previa[hidden]{display:none}
+
+.abertura{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.abertura .largura{position:relative;z-index:1;padding-block:clamp(22px,3vw,36px) clamp(44px,6vw,80px)}
+.logo{width:clamp(168px,17vw,214px);height:auto}
+.abertura-texto{max-width:min(530px,44vw);margin-top:clamp(26px,4vw,52px)}
+.abertura-texto>p{font-size:clamp(1.2rem,1.7vw,1.4rem);line-height:1.5;margin-top:20px;max-width:33em}
+.arvore{position:absolute;z-index:0;left:max(53%,calc(50% + 24px));top:50%;width:min(56vw,820px);max-width:none;transform:translateY(-50%)}
+
+form{margin-top:30px;font-family:var(--marca)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo label{display:block;font-size:1rem;font-weight:600;margin-bottom:6px}
+.campo label span{font-weight:400}
+.campo input{width:100%;min-height:52px;padding:0 14px;font:500 1.0625rem var(--marca);color:var(--tinta);background:#fff;border:2px solid #fff;border-radius:3px}
+.campo input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.campo input[aria-invalid=true]{border-color:var(--vermelho)}
+.erro{display:block;font-size:.95rem;font-weight:600;margin-top:6px}
+.erro:empty{display:none}
+.largo{grid-column:1/-1}
+.aceite{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:1rem;line-height:1.45}
+.aceite input{width:24px;height:24px;accent-color:var(--vermelho);margin:0}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;font:700 1.125rem/1.2 var(--marca);color:#fff;background:var(--vermelho);border:0;border-radius:3px;cursor:pointer;text-decoration:none;text-align:center}
+.botao:hover{background:var(--vermelho-esc)}
+.botao[disabled]{opacity:.7;cursor:progress}
+form .botao{margin-top:22px}
+
+.brinde{padding-block:clamp(64px,9vw,128px)}
+.dupla{display:grid;grid-template-columns:minmax(230px,350px) 1fr;gap:clamp(36px,8vw,112px);align-items:center}
+.texto>*+*{margin-top:20px}
+.texto p{max-width:34em}
+.capa{aspect-ratio:2/3;padding:11% 10%;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-align:left;box-shadow:0 1px 2px #13293d40,16px 22px 44px -14px #13293d66}
+.capa b{font:500 clamp(1.8rem,3vw,2.4rem)/1.04 var(--livro);display:block}
+.capa small{font:500 1rem/1.35 var(--marca);display:block}
+.capa-ensaio{background:var(--azul)}
+.capa-ensaio img{width:84%;margin-inline:auto}
+.capa-livro{background:var(--vermelho);position:relative;border-left:9px solid var(--vermelho-esc)}
+.capa-livro .logo{width:52%}
+figcaption{font:500 .95rem/1.4 var(--marca);margin-top:16px;color:#40566a}
+
+.livro{background:var(--nevoa);padding-block:clamp(64px,9vw,128px)}
+.livro .dupla{grid-template-columns:1fr minmax(230px,350px)}
+.creditos{border-top:1px solid var(--linha);font-size:1.125rem;max-width:34em}
+.creditos div{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.creditos dt{font-family:var(--marca);font-size:1rem;padding-top:2px}
+.creditos dd{margin:0}
+
+.editora{background:var(--azul);color:#fff;position:relative}
+.editora::before{content:"";position:absolute;inset:0;opacity:.09;background:url(/img/padronagem.svg) 0 0/190px auto}
+.editora .largura{position:relative;padding-block:clamp(72px,10vw,140px)}
+.manifesto{font-size:clamp(1.65rem,3.3vw,2.65rem);line-height:1.27;max-width:25em;letter-spacing:-.008em}
+.equipe{font-size:1.1875rem;margin-top:34px;max-width:36em}
+
+.perguntas{padding-block:clamp(64px,8vw,112px)}
+.perguntas .largura{display:grid;grid-template-columns:minmax(230px,350px) 1fr;gap:clamp(28px,8vw,112px)}
+details{border-bottom:1px solid var(--linha)}
+details:first-child{border-top:1px solid var(--linha)}
+summary{font:600 1.125rem/1.4 var(--marca);padding:18px 0;cursor:pointer}
+details p{padding-bottom:20px;max-width:36em}
+.perguntas .botao{margin-top:34px}
+.rodape{background:var(--azul-fundo);color:#fff;font:400 1rem/1.6 var(--marca)}
+.rodape .largura{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between;padding-block:40px}
+.rodape .logo{width:158px}
+.rodape nav{display:flex;flex-wrap:wrap;gap:8px 28px}
+.rodape nav a{padding:8px 0}
+
+.obrigado{min-height:100svh;display:flex;flex-direction:column}
+.obrigado .abertura{flex:1}
+.acoes{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:30px;font-family:var(--marca)}
+.nota{font:500 1rem/1.5 var(--marca)!important;border-left:3px solid #fff;padding-left:14px}
+.politica{max-width:760px;padding-block:48px 80px}
+.politica>*+*{margin-top:18px}
+.politica h2{font-size:1.6rem;margin-top:34px}
+
+@media(max-width:900px){
+ .arvore{display:none}
+ .abertura-texto{max-width:none}
+ .dupla,.livro .dupla,.perguntas .largura{grid-template-columns:1fr}
+ .livro figure{order:-1}
+ figure{max-width:250px}
+}
+@media(max-width:560px){
+ .campos{grid-template-columns:1fr}
+ form .botao,.perguntas .botao{width:100%}
+ .creditos div{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* notebook: formulário inteiro na primeira tela */
+@media(min-width:901px) and (max-height:920px){
+ h1{font-size:clamp(2.6rem,4.3vw,3.8rem)}
+ .abertura .largura{padding-block:22px 34px}
+ .abertura-texto{margin-top:22px}
+ .abertura-texto>p{margin-top:14px;font-size:1.22rem}
+ form{margin-top:18px}.campos{gap:12px 16px}.campo input{min-height:46px}
+ .aceite{margin-top:14px}form .botao{margin-top:16px;min-height:52px}
+ .arvore{width:min(52vw,720px)}
+}
+
+
+/* Abertura: a árvore nasce do livro */
+.abertura{background:radial-gradient(circle at 70% 46%,#1a74c0 0,#005da9 24%,var(--azul) 46%,var(--azul-fundo) 100%)}
+.abertura .largura{max-width:1500px;display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);column-gap:clamp(24px,4vw,80px);grid-template-areas:"logo cena" "texto cena" "form cena";grid-template-rows:auto auto 1fr}
+.logo-topo{grid-area:logo}
+.abertura .abertura-texto{grid-area:texto;max-width:none}
+#lista{grid-area:form}
+.cena{--a:min(45vw,calc(95vw - 640px),760px,calc(100svh - 150px));grid-area:cena;align-self:center;justify-self:center;position:relative;width:var(--a);aspect-ratio:187/198;perspective:1700px}
+.cena svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#fff}
+.vol{--w:calc(var(--a)*.4);--t:calc(var(--w)*.13);position:absolute;left:calc(50% - var(--w)/2);top:43.5%;width:var(--w);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,24deg));transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.frente,.lombada{position:absolute;top:0;height:100%;background:center/100% 100% no-repeat}
+.frente{left:0;width:100%;transform:translateZ(calc(var(--t)/2));background-image:linear-gradient(90deg,#0006 0,#0000 2.5%,#ffffff1c 4%,#0000 6%),url(/img/capa-frente.webp)}
+.lombada{left:calc(var(--t)/-2);width:var(--t);transform:rotateY(-90deg);background-image:url(/img/capa-lombada.webp)}
+.sombra{position:absolute;left:27%;top:47%;width:49%;height:54%;background:#00244a;opacity:.75;filter:blur(26px)}
+.faixa{background:var(--azul-fundo);color:#fff;font:500 1.0625rem/1.4 var(--marca)}
+.faixa ul{list-style:none;max-width:1500px;padding-block:20px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+/* uma única entrada: o tronco cresce, depois as folhas se abrem do centro para fora */
+.anima .tronco{animation:cresce 1.5s cubic-bezier(.3,.6,.2,1) both}
+.anima .folha{transform-box:fill-box;transform-origin:center;animation:abre .6s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:var(--d)}
+@keyframes cresce{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes abre{from{transform:scale(0) rotate(-50deg)}to{transform:none}}
+@media(max-width:900px){
+ .abertura{background:radial-gradient(circle at 50% 42%,#1a74c0 0,var(--azul) 45%,var(--azul-fundo) 100%)}
+ .abertura .largura{grid-template-columns:minmax(0,1fr);grid-template-areas:"logo" "texto" "cena" "form";grid-template-rows:none}
+ .cena{--a:min(80vw,340px);margin:20px 0 36px}
+}
+@media(prefers-reduced-motion:reduce){.anima .tronco,.anima .folha{animation:none}.vol{transition:none}}
+/* capa do brinde aprovada pelo cliente em 04/12: símbolo e título */
+.capa-simples{background:var(--azul)}
+.capa-simples img{width:84%;margin-inline:auto}
+/* capa oficial enviada pelo cliente em 04/12 */
+.capa-real{width:100%;height:auto;box-shadow:0 1px 2px #13293d40,16px 22px 44px -14px #13293d80}

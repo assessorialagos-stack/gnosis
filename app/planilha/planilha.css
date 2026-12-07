@@ -1,0 +1,38 @@
+/* Planilha de inscritos (área interna) */
+.planilha{min-height:100svh;background:var(--nevoa);font-family:var(--marca)}
+.pl-largura{max-width:1280px;margin-inline:auto;padding-inline:var(--lado)}
+.pl-topo{background:var(--azul-fundo);color:#fff}
+.pl-topo .pl-largura{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;padding-block:24px}
+.pl-topo .logo{width:150px}
+.pl-topo h1{font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.15}
+.pl-topo p{font:400 1.05rem/1.4 var(--livro);opacity:.9}
+.planilha main{padding-block:32px 72px}
+.planilha h2{font:600 1.125rem/1.3 var(--marca);letter-spacing:0}
+.pl-carregando,.pl-vazio{padding:28px;background:#fff;border:1px solid #d5e0ea;border-radius:4px}
+
+.pl-numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pl-numeros div{background:#fff;border:1px solid #d5e0ea;border-radius:4px;padding:18px 20px}
+.pl-numeros span{display:block;font-size:.95rem;font-weight:500;color:#40566a}
+.pl-numeros b{display:block;font:500 2.6rem/1.1 var(--livro);color:var(--tinta);margin-top:6px;font-variant-numeric:tabular-nums}
+.pl-numeros small{display:block;font-size:.9rem;color:#40566a;margin-top:2px}
+
+.pl-origens,.pl-tabela{margin-top:28px;background:#fff;border:1px solid #d5e0ea;border-radius:4px;padding:20px}
+.pl-origens table{margin-top:12px;max-width:640px}
+.planilha table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.planilha th{text-align:left;font-weight:600;color:#40566a;background:#f4f7fa;padding:10px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.planilha td{padding:9px 12px;border-bottom:1px solid #e3eaf1;vertical-align:top}
+.planilha tbody tr:hover td{background:#f4f8fc}
+.pl-origens td:not(:first-child),.pl-origens th:not(:first-child){text-align:right;width:6em}
+.planilha td a{color:var(--azul)}
+
+.pl-barra{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.pl-barra h2{margin-right:auto}
+.pl-barra input{min-width:min(340px,100%);min-height:44px;padding:0 12px;font:500 1rem var(--marca);color:var(--tinta);border:1px solid var(--linha);border-radius:3px}
+.pl-barra input:focus-visible{outline:3px solid var(--azul);outline-offset:1px}
+.pl-barra .botao{min-height:44px;padding:10px 20px;font-size:1rem}
+.pl-contagem{font-size:.95rem;color:#40566a;margin:14px 0 10px}
+.pl-rolagem{overflow-x:auto;max-height:70vh;overflow-y:auto;border:1px solid #e3eaf1}
+.pl-rolagem thead th{position:sticky;top:0;z-index:1}
+.pl-num,.pl-data{white-space:nowrap;color:#40566a}
+
+@media(max-width:800px){.pl-numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
