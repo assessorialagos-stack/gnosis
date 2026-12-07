@@ -1,27 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { COOKIE_SESSAO, sessaoValida } from "@/lib/sessao";
 
-// A planilha de inscritos e o download do CSV pedem usuário e senha (PLANILHA_USUARIO e PLANILHA_SENHA no .env.local).
-export function proxy(request: NextRequest) {
-  const usuario = process.env.PLANILHA_USUARIO || "gnosis";
-  const senha = process.env.PLANILHA_SENHA;
-  if (!senha) {
-    return new NextResponse("Defina PLANILHA_SENHA no .env.local para abrir a planilha.", { status: 503 });
+// A planilha e o download do CSV só abrem com a sessão do login (/entrar).
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const logado = await sessaoValida(request.cookies.get(COOKIE_SESSAO)?.value);
+
+  // quem já entrou não precisa ver a tela de login de novo
+  if (pathname === "/entrar") {
+    return logado ? NextResponse.redirect(new URL("/planilha", request.url)) : NextResponse.next();
   }
+  if (logado) return NextResponse.next();
 
-  const auth = request.headers.get("authorization") ?? "";
-  if (auth.startsWith("Basic ")) {
-    try {
-      const [u, ...resto] = atob(auth.slice(6)).split(":");
-      if (u === usuario && resto.join(":") === senha) return NextResponse.next();
-    } catch { /* cabeçalho malformado */ }
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.json({ ok: false, erro: "Faça login para continuar." }, { status: 401 });
   }
-
-  return new NextResponse("Acesso restrito.", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Planilha Gnosis", charset="UTF-8"' },
-  });
+  return NextResponse.redirect(new URL("/entrar", request.url));
 }
 
 export const config = {
-  matcher: ["/planilha/:path*", "/api/inscricoes/:path*"],
+  matcher: ["/entrar", "/planilha/:path*", "/api/inscricoes/:path*"],
 };

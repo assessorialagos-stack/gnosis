@@ -34,7 +34,7 @@ npm run lint
 ## Planilha de inscritos
 
 Cada inscrição do formulário vai para `/api/inscricao` e aparece em **`/planilha`**
-(protegida por usuário e senha: `PLANILHA_USUARIO` e `PLANILHA_SENHA`).
+(abre pela tela de login em `/entrar`, com `PLANILHA_USUARIO` e `PLANILHA_SENHA`; a sessão dura 30 dias).
 A planilha mostra o total, as inscrições de hoje e dos últimos 7 dias, quantos deixaram WhatsApp,
 os inscritos por origem (UTM) e a lista completa com busca. O botão "Baixar planilha" gera um CSV que abre direto no Excel.
 E-mails repetidos não entram duas vezes.

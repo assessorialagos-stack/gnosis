@@ -19,6 +19,9 @@ export default function Planilha() {
             <h1>Inscritos na lista de espera</h1>
             <p>Lançamento de <em>Tempo e Eternidade</em></p>
           </div>
+          <form className="pl-sair" action="/api/sair" method="post">
+            <button type="submit">Sair</button>
+          </form>
         </div>
       </header>
       <main className="pl-largura">

@@ -36,3 +36,6 @@
 .pl-num,.pl-data{white-space:nowrap;color:#40566a}
 
 @media(max-width:800px){.pl-numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pl-sair{margin-left:auto}
+.pl-sair button{min-height:40px;padding:0 18px;font:600 .95rem var(--marca);color:#fff;background:none;border:1.5px solid #ffffff80;border-radius:3px;cursor:pointer}
+.pl-sair button:hover{background:#ffffff1a;border-color:#fff}
