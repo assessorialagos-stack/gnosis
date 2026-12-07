@@ -2,10 +2,17 @@ import "server-only";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-// As inscrições ficam num arquivo JSON Lines (uma inscrição por linha), fora da pasta pública.
-// Atenção: na Vercel o disco não é permanente. Para produção, troque estas duas funções
-// por um banco ou pelo Google Sheets (veja o README).
+import { createHash } from "node:crypto";
+import { get, head, list, put } from "@vercel/blob";
+
+// Onde as inscrições ficam guardadas:
+// - No ar (Vercel): no Vercel Blob privado, um arquivo por inscrição, nomeado pelo e-mail.
+//   É usado sempre que existe BLOB_READ_WRITE_TOKEN (a Vercel cria essa variável ao ligar o Blob).
+// - No computador, sem o token: no arquivo dados/inscricoes.jsonl (uma inscrição por linha).
 const ARQUIVO = path.join(process.cwd(), "dados", "inscricoes.jsonl");
+const NO_BLOB = !!process.env.BLOB_READ_WRITE_TOKEN;
+const PASTA_BLOB = "inscricoes/";
+const caminhoBlob = (email: string) => PASTA_BLOB + createHash("sha256").update(email).digest("hex") + ".json";
 
 export const UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 type Utm = (typeof UTMS)[number];
@@ -19,6 +26,56 @@ export type Inscricao = {
 } & Partial<Record<Utm, string>>;
 
 export async function lerInscricoes(): Promise<Inscricao[]> {
+  return NO_BLOB ? lerDoBlob() : lerDoArquivo();
+}
+
+export async function gravarInscricao(nova: Inscricao): Promise<"nova" | "repetida"> {
+  return NO_BLOB ? gravarNoBlob(nova) : gravarNoArquivo(nova);
+}
+
+async function lerDoBlob(): Promise<Inscricao[]> {
+  const caminhos: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const pagina = await list({ prefix: PASTA_BLOB, cursor, limit: 1000 });
+    caminhos.push(...pagina.blobs.map((b) => b.pathname));
+    cursor = pagina.hasMore ? pagina.cursor : undefined;
+  } while (cursor);
+
+  // baixa em lotes de 25 para não abrir conexões demais de uma vez
+  const lista: Inscricao[] = [];
+  for (let i = 0; i < caminhos.length; i += 25) {
+    const lote = await Promise.all(
+      caminhos.slice(i, i + 25).map(async (p) => {
+        const r = await get(p, { access: "private", useCache: false });
+        if (!r || r.statusCode !== 200) return null;
+        try { return JSON.parse(await new Response(r.stream).text()) as Inscricao; } catch { return null; }
+      }),
+    );
+    for (const item of lote) if (item) lista.push(item);
+  }
+  return lista;
+}
+
+/** Um e-mail que já está na lista não entra de novo (o arquivo tem o nome do e-mail e não é sobrescrito). */
+async function gravarNoBlob(nova: Inscricao): Promise<"nova" | "repetida"> {
+  const caminho = caminhoBlob(nova.email);
+  try {
+    await put(caminho, JSON.stringify(nova), {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: false,
+      contentType: "application/json",
+    });
+    return "nova";
+  } catch (erro) {
+    const existe = await head(caminho).then(() => true, () => false);
+    if (existe) return "repetida";
+    throw erro;
+  }
+}
+
+async function lerDoArquivo(): Promise<Inscricao[]> {
   let texto: string;
   try {
     texto = await readFile(ARQUIVO, "utf8");
@@ -61,8 +118,8 @@ export function validar(dados: Record<string, unknown>): Inscricao | string {
 }
 
 /** Grava a inscrição. Um e-mail que já está na lista não entra de novo. */
-export async function gravarInscricao(nova: Inscricao): Promise<"nova" | "repetida"> {
-  const lista = await lerInscricoes();
+async function gravarNoArquivo(nova: Inscricao): Promise<"nova" | "repetida"> {
+  const lista = await lerDoArquivo();
   if (lista.some((i) => i.email === nova.email)) return "repetida";
   await mkdir(path.dirname(ARQUIVO), { recursive: true });
   await appendFile(ARQUIVO, JSON.stringify(nova) + "\n", "utf8");

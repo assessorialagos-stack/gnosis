@@ -33,16 +33,16 @@ npm run lint
 
 ## Planilha de inscritos
 
-Cada inscrição do formulário vai para `/api/inscricao`, é gravada em `dados/inscricoes.jsonl`
-e aparece em **`/planilha`** (protegida por usuário e senha, definidos no `.env.local`).
+Cada inscrição do formulário vai para `/api/inscricao` e aparece em **`/planilha`**
+(protegida por usuário e senha: `PLANILHA_USUARIO` e `PLANILHA_SENHA`).
 A planilha mostra o total, as inscrições de hoje e dos últimos 7 dias, quantos deixaram WhatsApp,
 os inscritos por origem (UTM) e a lista completa com busca. O botão "Baixar planilha" gera um CSV que abre direto no Excel.
 E-mails repetidos não entram duas vezes.
 
-**Atenção para produção:** na Vercel o disco não é permanente, então o arquivo `dados/` se perde.
-Antes de publicar lá, troque `lerInscricoes` e `gravarInscricao` em `lib/inscricoes.ts`
-por um banco (ex.: Vercel Postgres/Supabase) ou pelo Google Sheets. Num servidor próprio (VPS), funciona como está.
-A pasta `dados/` não vai para o git (dados pessoais).
+Onde ficam guardadas:
+- **No ar (Vercel):** no Vercel Blob privado `gnosis-inscricoes` (região São Paulo), um arquivo por inscrição.
+  É usado sempre que a variável `BLOB_READ_WRITE_TOKEN` existe.
+- **No computador, sem esse token:** no arquivo `dados/inscricoes.jsonl` (fora do git, são dados pessoais).
 
 ## Configuração
 
@@ -63,6 +63,5 @@ O link do Instagram fica em `lib/config.ts`.
 ## Antes de publicar
 
 - Tirar o noindex (`robots` em `app/layout.tsx`)
-- Definir onde as inscrições ficam guardadas em produção (veja "Planilha de inscritos")
 - Preencher `NEXT_PUBLIC_PDF_URL` e `PLANILHA_SENHA` (no `.env.local` e nas variáveis do Vercel)
 - Completar a política de privacidade com os dados da editora
