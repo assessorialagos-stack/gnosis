@@ -11,7 +11,7 @@ export default function BotaoPdf() {
     <>
       <div className="acoes">
         {GNOSIS.PDF_URL ? (
-          <a className="botao" id="pdf" href={GNOSIS.PDF_URL} download>Baixar o PDF</a>
+          <a className="botao" id="pdf" href={GNOSIS.PDF_URL} download="A árvore invertida - Coomaraswamy - Gnosis.pdf">Baixar o PDF</a>
         ) : (
           <a
             className="botao"

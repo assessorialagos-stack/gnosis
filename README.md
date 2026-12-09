@@ -50,7 +50,7 @@ Copie `.env.example` para `.env.local` e preencha:
 
 - `NEXT_PUBLIC_FORM_ENDPOINT`: opcional. Sem ele, usa a rota do próprio site. Vazio (`=""`) = modo prévia, nada é enviado.
 - `PLANILHA_USUARIO` e `PLANILHA_SENHA`: acesso à planilha.
-- `NEXT_PUBLIC_PDF_URL`: link do PDF do brinde (ex.: coloque o arquivo em `public/arquivos/` e use `/arquivos/a-arvore-invertida.pdf`).
+- `NEXT_PUBLIC_PDF_URL`: opcional. Sem ele, o botão baixa `public/arquivos/a-arvore-invertida-coomaraswamy-gnosis.pdf`.
 
 O link do Instagram fica em `lib/config.ts`.
 
@@ -63,5 +63,5 @@ O link do Instagram fica em `lib/config.ts`.
 ## Antes de publicar
 
 - Tirar o noindex (`robots` em `app/layout.tsx`)
-- Preencher `NEXT_PUBLIC_PDF_URL` e `PLANILHA_SENHA` (no `.env.local` e nas variáveis do Vercel)
+- Preencher `PLANILHA_SENHA` (no `.env.local` e nas variáveis do Vercel)
 - Revisar a política de privacidade (o e-mail de contato já está nela)

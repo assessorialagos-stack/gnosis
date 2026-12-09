@@ -5,8 +5,8 @@
 export const GNOSIS = {
   /** URL que recebe a inscrição (POST em JSON) */
   FORM_ENDPOINT: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "/api/inscricao",
-  /** Link do PDF do brinde, ex.: "/arquivos/a-arvore-invertida.pdf" */
-  PDF_URL: process.env.NEXT_PUBLIC_PDF_URL ?? "",
+  /** PDF do brinde (e-book A Árvore Invertida), em public/arquivos/ */
+  PDF_URL: process.env.NEXT_PUBLIC_PDF_URL || "/arquivos/a-arvore-invertida-coomaraswamy-gnosis.pdf",
   INSTAGRAM: "https://www.instagram.com/editora.gnosis/",
   EMAIL: "contato@editoragnosis.com.br",
 };
