@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GNOSIS } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Política de privacidade | Editora Gnosis",
 };
 
-// Texto provisório: completar com os dados da editora antes de publicar
 export default function Privacidade() {
   return (
     <>
-      <p className="previa">Texto provisório, a revisar e aprovar antes da publicação.</p>
       <main className="largura politica">
         <Link href="/"><img className="logo" src="/img/logo-azul.svg" alt="Editora Gnosis" /></Link>
         <h1>Política de privacidade</h1>
@@ -26,8 +25,8 @@ export default function Privacidade() {
         </p>
         <h2>Seus direitos</h2>
         <p>
-          Você pode pedir acesso, correção ou exclusão dos seus dados e sair da lista a qualquer momento. [Incluir o
-          e-mail de contato, a razão social e o CNPJ da editora.]
+          Você pode pedir acesso, correção ou exclusão dos seus dados e sair da lista a qualquer momento. Para isso,
+          escreva para <a href={`mailto:${GNOSIS.EMAIL}`}>{GNOSIS.EMAIL}</a>.
         </p>
       </main>
     </>

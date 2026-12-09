@@ -64,4 +64,4 @@ O link do Instagram fica em `lib/config.ts`.
 
 - Tirar o noindex (`robots` em `app/layout.tsx`)
 - Preencher `NEXT_PUBLIC_PDF_URL` e `PLANILHA_SENHA` (no `.env.local` e nas variáveis do Vercel)
-- Completar a política de privacidade com os dados da editora
+- Revisar a política de privacidade (o e-mail de contato já está nela)

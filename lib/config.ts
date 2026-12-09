@@ -8,6 +8,7 @@ export const GNOSIS = {
   /** Link do PDF do brinde, ex.: "/arquivos/a-arvore-invertida.pdf" */
   PDF_URL: process.env.NEXT_PUBLIC_PDF_URL ?? "",
   INSTAGRAM: "https://www.instagram.com/editora.gnosis/",
+  EMAIL: "contato@editoragnosis.com.br",
 };
 
 export const EM_PREVIA = !GNOSIS.FORM_ENDPOINT;
