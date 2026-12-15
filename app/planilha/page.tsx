@@ -55,6 +55,7 @@ async function Conteudo() {
   const porOrigem = [...origens].sort((a, b) => b[1] - a[1]);
 
   const linhas: Linha[] = lista.map((i, n) => ({
+    id: idDoEmail(i.email),
     n: lista.length - n,
     data: formataData(i.recebido_em),
     nome: i.nome,

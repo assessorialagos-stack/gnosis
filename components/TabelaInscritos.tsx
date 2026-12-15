@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import BotaoExcluir from "@/components/BotaoExcluir";
 
 export type Linha = {
+  id: string;
   n: number;
   data: string;
   nome: string;
@@ -63,13 +65,14 @@ export default function TabelaInscritos({ linhas }: { linhas: Linha[] }) {
                   <th scope="col">WhatsApp</th>
                   <th scope="col">Origem</th>
                   <th scope="col">Campanha</th>
+                  <th scope="col">Ação</th>
                 </tr>
               </thead>
               <tbody>
                 {visiveis.map((l) => {
                   const wa = l.whatsapp && linkWhats(l.whatsapp);
                   return (
-                    <tr key={l.n}>
+                    <tr key={l.id}>
                       <td className="pl-num">{l.n}</td>
                       <td className="pl-data">{l.data}</td>
                       <td>{l.nome}</td>
@@ -77,6 +80,7 @@ export default function TabelaInscritos({ linhas }: { linhas: Linha[] }) {
                       <td>{wa ? <a href={wa} target="_blank" rel="noreferrer">{l.whatsapp}</a> : l.whatsapp || "—"}</td>
                       <td>{l.origem || "—"}</td>
                       <td>{l.campanha || "—"}</td>
+                      <td><BotaoExcluir id={l.id} email={l.email} /></td>
                     </tr>
                   );
                 })}

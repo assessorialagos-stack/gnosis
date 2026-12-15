@@ -60,7 +60,7 @@ Quem se inscreve recebe um e-mail na hora, enviado pela conta do Google Workspac
 
 - `lib/email-modelo.ts`: HTML do e-mail; imagens em `public/img/email/`
 - `lib/boas-vindas.ts`: assunto, versão em texto e envio
-- `/planilha`: mostra quem ainda não recebeu, manda teste e envia para os pendentes
+- `/planilha`: mostra quem ainda não recebeu, manda teste, envia para os pendentes e exclui inscritos
 - `/sair-da-lista`: saída da lista; apaga os dados da pessoa
 
 Variáveis na Vercel: `EMAIL_USUARIO`, `EMAIL_SENHA_APP` e `EMAIL_SEGREDO` (e `EMAIL_REMETENTE`, opcional).
