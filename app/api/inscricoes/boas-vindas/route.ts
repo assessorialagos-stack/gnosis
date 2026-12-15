@@ -1,4 +1,4 @@
-import { emailConfigurado, enviarBoasVindas, enviarTeste } from "@/lib/boas-vindas";
+import { COPIA_DE_TESTE, emailConfigurado, enviarBoasVindas, enviarTeste } from "@/lib/boas-vindas";
 import { idDoEmail, idsEnviados, lerInscricoes } from "@/lib/inscricoes";
 
 // Protegida por login no proxy.ts. Corpo { teste: "email" } manda um teste;
@@ -21,6 +21,10 @@ export async function POST(request: Request) {
       return Response.json({ ok: true });
     }
     if (corpo.pendentes !== true) return Response.json({ ok: false, erro: "Pedido inválido." }, { status: 400 });
+
+    if (COPIA_DE_TESTE) {
+      return Response.json({ ok: false, erro: "Esta é a cópia de teste: ela não envia para os inscritos." }, { status: 403 });
+    }
 
     const [lista, enviados] = await Promise.all([lerInscricoes(), idsEnviados()]);
     const pendentes = lista

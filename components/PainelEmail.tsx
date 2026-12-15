@@ -5,8 +5,10 @@ import { useState } from "react";
 
 type Resposta = { ok: boolean; erro?: string; feitos?: number; falhas?: number; restam?: number };
 
+type Props = { ligado: boolean; copiaDeTeste: boolean; pendentes: number; recebidos: number };
+
 /** Situação do e-mail de boas-vindas, envio de teste e envio para quem ainda não recebeu. */
-export default function PainelEmail({ ligado, pendentes, recebidos }: { ligado: boolean; pendentes: number; recebidos: number }) {
+export default function PainelEmail({ ligado, copiaDeTeste, pendentes, recebidos }: Props) {
   const router = useRouter();
   const [teste, setTeste] = useState("");
   const [aviso, setAviso] = useState("");
@@ -54,7 +56,9 @@ export default function PainelEmail({ ligado, pendentes, recebidos }: { ligado: 
     <section className="pl-email">
       <h2>E-mail de boas-vindas</h2>
       <p>
-        {ligado
+        {ligado && copiaDeTeste
+          ? "Cópia de teste: aqui só sai o e-mail de teste. Nenhum inscrito recebe nada."
+          : ligado
           ? `Envio automático ligado. ${recebidos} já receberam e ${pendentes} ainda não.`
           : "Envio automático desligado: falta configurar a conta de e-mail na Vercel."}
       </p>
@@ -64,7 +68,7 @@ export default function PainelEmail({ ligado, pendentes, recebidos }: { ligado: 
             <input type="email" required placeholder="E-mail para o teste" aria-label="E-mail para o teste" value={teste} onChange={(e) => setTeste(e.target.value)} />
             <button className="botao" type="submit" disabled={ocupado}>Enviar teste</button>
           </form>
-          {pendentes > 0 && (
+          {pendentes > 0 && !copiaDeTeste && (
             <button className="botao" type="button" disabled={ocupado} onClick={enviarPendentes}>
               Enviar para quem ainda não recebeu ({pendentes})
             </button>

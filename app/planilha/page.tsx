@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import TabelaInscritos, { type Linha } from "@/components/TabelaInscritos";
 import PainelEmail from "@/components/PainelEmail";
-import { emailConfigurado } from "@/lib/boas-vindas";
+import { COPIA_DE_TESTE, emailConfigurado } from "@/lib/boas-vindas";
 import { diaBrasilia, formataData, idDoEmail, idsEnviados, lerInscricoes } from "@/lib/inscricoes";
 import "./planilha.css";
 
@@ -75,7 +75,7 @@ async function Conteudo() {
         <div><span>Com WhatsApp</span><b>{comWhats}</b><small>{pct(comWhats)} da lista</small></div>
       </section>
 
-      <PainelEmail ligado={emailConfigurado()} pendentes={pendentes} recebidos={lista.length - pendentes} />
+      <PainelEmail copiaDeTeste={COPIA_DE_TESTE} ligado={emailConfigurado()} pendentes={pendentes} recebidos={lista.length - pendentes} />
 
       {porOrigem.length > 0 && (
         <section className="pl-origens">

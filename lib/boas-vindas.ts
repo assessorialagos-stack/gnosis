@@ -8,6 +8,10 @@ import { idDoEmail, liberarEnvio, reservarEnvio, type Inscricao } from "@/lib/in
 // E-mail de boas-vindas, enviado pela conta do Google Workspace da editora.
 // Sem EMAIL_USUARIO, EMAIL_SENHA_APP e EMAIL_SEGREDO, nada é enviado e o site funciona normalmente.
 const SITE = "https://www.editoragnosis.com.br";
+// Cópia de teste da Vercel (ramificações): só manda e-mails de teste, nunca para os inscritos.
+export const COPIA_DE_TESTE = !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production";
+// As imagens só existem no site depois da publicação; até lá, o teste usa as do GitHub.
+const IMAGENS_DE_TESTE = `https://raw.githubusercontent.com/assessorialagos-stack/gnosis/${process.env.VERCEL_GIT_COMMIT_REF || "main"}/public/img/email`;
 const ASSUNTO = "Você está na lista da Gnosis: seu PDF chegou";
 
 const config = () => ({
@@ -63,7 +67,8 @@ function montar(nome: string, email: string) {
   const id = idDoEmail(email);
   const consulta = `?id=${id}&a=${assinar(id)}`;
   const sair = `${SITE}/sair-da-lista${consulta}`;
-  const html = MODELO_HTML.replaceAll("{{saudacao}}", () => saudacao.replace(/'/g, "&#39;"))
+  const modelo = COPIA_DE_TESTE ? MODELO_HTML.replaceAll(`${SITE}/img/email`, IMAGENS_DE_TESTE) : MODELO_HTML;
+  const html = modelo.replaceAll("{{saudacao}}", () => saudacao.replace(/'/g, "&#39;"))
     .replaceAll("{{link_pdf}}", () => pdf)
     .replaceAll("{{link_descadastro}}", () => sair.replace("&", "&amp;"));
   const text = `${saudacao} Você está na lista da Gnosis.
@@ -101,7 +106,7 @@ async function enviar(nome: string, email: string) {
 
 /** Envia o e-mail uma única vez por pessoa. */
 export async function enviarBoasVindas(i: Pick<Inscricao, "nome" | "email">): Promise<"enviado" | "repetido" | "desligado"> {
-  if (!emailConfigurado()) return "desligado";
+  if (COPIA_DE_TESTE || !emailConfigurado()) return "desligado";
   if (!(await reservarEnvio(i.email))) return "repetido";
   try {
     await enviar(i.nome, i.email);
