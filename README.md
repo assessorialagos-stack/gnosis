@@ -54,6 +54,18 @@ Copie `.env.example` para `.env.local` e preencha:
 
 O link do Instagram fica em `lib/config.ts`.
 
+## E-mail de boas-vindas
+
+Quem se inscreve recebe um e-mail na hora, enviado pela conta do Google Workspace da editora.
+
+- `lib/email-modelo.ts`: HTML do e-mail; imagens em `public/img/email/`
+- `lib/boas-vindas.ts`: assunto, versão em texto e envio
+- `/planilha`: mostra quem ainda não recebeu, manda teste e envia para os pendentes
+- `/sair-da-lista`: saída da lista; apaga os dados da pessoa
+
+Variáveis na Vercel: `EMAIL_USUARIO`, `EMAIL_SENHA_APP` e `EMAIL_SEGREDO` (e `EMAIL_REMETENTE`, opcional).
+Sem elas, o envio fica desligado e a inscrição continua funcionando.
+
 ## Imagens (`public/img/`)
 
 - `capa-frente.webp` e `capa-lombada.webp`: frente e lombada de *Tempo e Eternidade*

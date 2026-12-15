@@ -1,9 +1,9 @@
 import "server-only";
-import { appendFile, mkdir, readFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { createHash } from "node:crypto";
-import { get, head, list, put } from "@vercel/blob";
+import { del, get, head, list, put } from "@vercel/blob";
 
 // Onde as inscrições ficam guardadas:
 // - No ar (Vercel): no Vercel Blob privado, um arquivo por inscrição, nomeado pelo e-mail.
@@ -12,7 +12,9 @@ import { get, head, list, put } from "@vercel/blob";
 const ARQUIVO = path.join(process.cwd(), "dados", "inscricoes.jsonl");
 const NO_BLOB = !!process.env.BLOB_READ_WRITE_TOKEN;
 const PASTA_BLOB = "inscricoes/";
-const caminhoBlob = (email: string) => PASTA_BLOB + createHash("sha256").update(email).digest("hex") + ".json";
+/** Código da pessoa: o hash do e-mail. Serve de nome de arquivo e vai no link de saída, sem expor o e-mail. */
+export const idDoEmail = (email: string) => createHash("sha256").update(email).digest("hex");
+const caminhoBlob = (email: string) => PASTA_BLOB + idDoEmail(email) + ".json";
 
 export const UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 type Utm = (typeof UTMS)[number];
@@ -124,6 +126,74 @@ async function gravarNoArquivo(nova: Inscricao): Promise<"nova" | "repetida"> {
   await mkdir(path.dirname(ARQUIVO), { recursive: true });
   await appendFile(ARQUIVO, JSON.stringify(nova) + "\n", "utf8");
   return "nova";
+}
+
+// Controle do e-mail de boas-vindas: um marcador por pessoa, criado ANTES do envio.
+// Como o marcador não pode ser criado duas vezes, ninguém recebe o e-mail repetido.
+const PASTA_ENVIADOS = "enviados/";
+const PASTA_LOCAL = path.join(process.cwd(), "dados", "enviados");
+
+/** Reserva o envio para esta pessoa. Devolve false se o e-mail já saiu (ou está saindo). */
+export async function reservarEnvio(email: string): Promise<boolean> {
+  const id = idDoEmail(email);
+  const conteudo = JSON.stringify({ em: new Date().toISOString() });
+  if (!NO_BLOB) {
+    await mkdir(PASTA_LOCAL, { recursive: true });
+    try {
+      await writeFile(path.join(PASTA_LOCAL, id + ".json"), conteudo, { flag: "wx" });
+      return true;
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "EEXIST") return false;
+      throw e;
+    }
+  }
+  const caminho = PASTA_ENVIADOS + id + ".json";
+  try {
+    await put(caminho, conteudo, { access: "private", addRandomSuffix: false, allowOverwrite: false, contentType: "application/json" });
+    return true;
+  } catch (erro) {
+    if (await head(caminho).then(() => true, () => false)) return false;
+    throw erro;
+  }
+}
+
+/** Desfaz a reserva quando o envio falha, para a pessoa voltar a ficar pendente. */
+export async function liberarEnvio(email: string) {
+  await apagarMarcador(idDoEmail(email));
+}
+
+async function apagarMarcador(id: string) {
+  if (NO_BLOB) await del(PASTA_ENVIADOS + id + ".json");
+  else await rm(path.join(PASTA_LOCAL, id + ".json"), { force: true });
+}
+
+/** Códigos de quem já recebeu o e-mail. */
+export async function idsEnviados(): Promise<Set<string>> {
+  const nomes: string[] = [];
+  if (NO_BLOB) {
+    let cursor: string | undefined;
+    do {
+      const pagina = await list({ prefix: PASTA_ENVIADOS, cursor, limit: 1000 });
+      nomes.push(...pagina.blobs.map((b) => b.pathname.slice(PASTA_ENVIADOS.length)));
+      cursor = pagina.hasMore ? pagina.cursor : undefined;
+    } while (cursor);
+  } else {
+    const { readdir } = await import("node:fs/promises");
+    nomes.push(...(await readdir(PASTA_LOCAL).catch(() => [])));
+  }
+  return new Set(nomes.map((n) => n.replace(/\.json$/, "")));
+}
+
+/** Tira a pessoa da lista e apaga os dados dela (pedido feito pelo link do e-mail). */
+export async function removerInscricao(id: string) {
+  if (NO_BLOB) {
+    await del(PASTA_BLOB + id + ".json");
+  } else {
+    const resto = (await lerDoArquivo()).filter((i) => idDoEmail(i.email) !== id);
+    await mkdir(path.dirname(ARQUIVO), { recursive: true });
+    await writeFile(ARQUIVO, resto.map((i) => JSON.stringify(i) + "\n").join(""), "utf8");
+  }
+  await apagarMarcador(id); // se a pessoa voltar um dia, recebe o e-mail de novo
 }
 
 const FUSO = "America/Sao_Paulo";

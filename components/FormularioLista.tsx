@@ -91,7 +91,7 @@ export default function FormularioLista() {
       </div>
       <label className="aceite">
         <input type="checkbox" id="aceite" name="aceite" required aria-describedby="e-aceite" aria-invalid={erros.aceite ? "true" : "false"} onChange={reconfere("aceite")} />
-        <span>Aceito receber o PDF e as novidades do lançamento da Editora Gnosis, conforme a <Link href="/privacidade">política de privacidade</Link>. Posso sair da lista quando quiser.</span>
+        <span>Aceito receber o PDF, as novidades e os próximos lançamentos da Editora Gnosis, conforme a <Link href="/privacidade">política de privacidade</Link>. Posso sair da lista quando quiser.</span>
       </label>
       <span className="erro" id="e-aceite" role="alert">{erros.aceite}</span>
       <button className="botao" type="submit" disabled={enviando}>

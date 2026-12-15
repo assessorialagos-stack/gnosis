@@ -25,8 +25,9 @@ export default function Privacidade() {
         </p>
         <h2>Seus direitos</h2>
         <p>
-          Você pode pedir acesso, correção ou exclusão dos seus dados e sair da lista a qualquer momento. Para isso,
-          escreva para <a href={`mailto:${GNOSIS.EMAIL}`}>{GNOSIS.EMAIL}</a>.
+          Você pode pedir acesso, correção ou exclusão dos seus dados e sair da lista a qualquer momento. Para sair da
+          lista, use o link no fim dos nossos e-mails. Para os demais pedidos, escreva
+          para <a href={`mailto:${GNOSIS.EMAIL}`}>{GNOSIS.EMAIL}</a>.
         </p>
       </main>
     </>

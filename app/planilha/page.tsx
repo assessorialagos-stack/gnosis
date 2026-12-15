@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import TabelaInscritos, { type Linha } from "@/components/TabelaInscritos";
-import { diaBrasilia, formataData, lerInscricoes } from "@/lib/inscricoes";
+import PainelEmail from "@/components/PainelEmail";
+import { emailConfigurado } from "@/lib/boas-vindas";
+import { diaBrasilia, formataData, idDoEmail, idsEnviados, lerInscricoes } from "@/lib/inscricoes";
 import "./planilha.css";
 
 export const metadata: Metadata = {
@@ -37,6 +39,9 @@ async function Conteudo() {
   await connection(); // lê o arquivo a cada visita, nunca no build
   const lista = (await lerInscricoes()).sort((a, b) => b.recebido_em.localeCompare(a.recebido_em));
 
+  const enviados = await idsEnviados();
+  const pendentes = lista.filter((i) => !enviados.has(idDoEmail(i.email))).length;
+
   const agora = new Date();
   const hoje = diaBrasilia(agora);
   const seteDias = agora.getTime() - 7 * 24 * 60 * 60 * 1000;
@@ -69,6 +74,8 @@ async function Conteudo() {
         <div><span>Últimos 7 dias</span><b>{lista.filter((i) => Date.parse(i.recebido_em) >= seteDias).length}</b></div>
         <div><span>Com WhatsApp</span><b>{comWhats}</b><small>{pct(comWhats)} da lista</small></div>
       </section>
+
+      <PainelEmail ligado={emailConfigurado()} pendentes={pendentes} recebidos={lista.length - pendentes} />
 
       {porOrigem.length > 0 && (
         <section className="pl-origens">

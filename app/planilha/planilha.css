@@ -16,7 +16,7 @@
 .pl-numeros b{display:block;font:500 2.6rem/1.1 var(--livro);color:var(--tinta);margin-top:6px;font-variant-numeric:tabular-nums}
 .pl-numeros small{display:block;font-size:.9rem;color:#40566a;margin-top:2px}
 
-.pl-origens,.pl-tabela{margin-top:28px;background:#fff;border:1px solid #d5e0ea;border-radius:4px;padding:20px}
+.pl-origens,.pl-tabela,.pl-email{margin-top:28px;background:#fff;border:1px solid #d5e0ea;border-radius:4px;padding:20px}
 .pl-origens table{margin-top:12px;max-width:640px}
 .planilha table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
 .planilha th{text-align:left;font-weight:600;color:#40566a;background:#f4f7fa;padding:10px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
@@ -39,3 +39,9 @@
 .pl-sair{margin-left:auto}
 .pl-sair button{min-height:40px;padding:0 18px;font:600 .95rem var(--marca);color:#fff;background:none;border:1.5px solid #ffffff80;border-radius:3px;cursor:pointer}
 .pl-sair button:hover{background:#ffffff1a;border-color:#fff}
+.pl-email>p{margin-top:8px}
+.pl-email .pl-barra{margin-top:14px;justify-content:space-between}
+.pl-email form{display:flex;gap:12px;align-items:center;width:auto;margin:0}
+.pl-email form .botao{margin:0;white-space:nowrap}
+@media(max-width:560px){.pl-email form{flex-direction:column;align-items:stretch;width:100%}}
+.pl-email .pl-contagem:empty{display:none}
