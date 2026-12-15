@@ -70,7 +70,7 @@ Sem elas, o envio fica desligado e a inscrição continua funcionando.
 
 - `capa-frente.webp` e `capa-lombada.webp`: frente e lombada de *Tempo e Eternidade*
   (trocar pelo arquivo em alta resolução quando a editora enviar)
-- logos, símbolo, selo e padronagem em SVG
+- logos, símbolo e padronagem em SVG
 
 ## Antes de publicar
 
